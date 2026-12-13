@@ -1,0 +1,23 @@
+datasource db {
+  provider = "postgresql"
+  url      = "postgresql://demo:FAKE_PASSWORD_ONLY@localhost:5432/example"
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+}
+
+model User {
+  id     Int     @id @default(autoincrement())
+  email  String? @unique
+  orders Order[]
+}
+
+model Order {
+  id     Int         @id @default(autoincrement())
+  userId Int
+  user   User        @relation(fields: [userId], references: [id])
+  status OrderStatus @default(PENDING)
+}

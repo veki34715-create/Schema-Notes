@@ -1,0 +1,32 @@
+{
+  "name": "schema-notes",
+  "version": "0.1.0",
+  "description": "A CLI that turns Prisma schema changes into actionable pull request review notes.",
+  "license": "MIT",
+  "repository": "github:veki34715-create/Schema-Notes",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "bin": {
+    "schema-notes": "dist/cli.js"
+  },
+  "files": [
+    "dist/*.js"
+  ],
+  "scripts": {
+    "lint": "biome check src test",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "tsc && node --test test/unit.test.mjs",
+    "smoke": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "@prisma/prisma-schema-wasm": "6.19.0-26.2ba551f319ab1df4bc874a89965d8b3641056773"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}

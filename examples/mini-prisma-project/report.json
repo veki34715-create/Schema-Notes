@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "findings": [
+    {
+      "model": "User",
+      "field": "email",
+      "before": "String?",
+      "after": "String",
+      "code": "FIELD_ARITY_CHANGED",
+      "severity": "review",
+      "explanation": "Field cardinality changed.",
+      "review": "Check whether existing rows contain null values before applying the migration."
+    },
+    {
+      "model": "User",
+      "field": "phone",
+      "after": "String?",
+      "code": "FIELD_ADDED",
+      "severity": "info",
+      "explanation": "Field added."
+    },
+    {
+      "enum": "OrderStatus",
+      "value": "CANCELLED",
+      "code": "ENUM_VALUE_REMOVED",
+      "severity": "review",
+      "explanation": "Enum value removed.",
+      "review": "Check for records that still use this value."
+    }
+  ],
+  "scope": "Only model names, field names, types and cardinality, and enum values are compared. Relations, indexes, defaults, native types, mappings, constraints and stored data are not checked."
+}
