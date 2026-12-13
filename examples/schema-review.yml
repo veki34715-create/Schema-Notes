@@ -1,0 +1,36 @@
+# Copy to .github/workflows/schema-review.yml in a consumer repository.
+# Both revisions must track prisma/schema.prisma as a regular UTF-8 file.
+name: Schema review
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          path: project
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: veki34715-create/Schema-Notes
+          ref: v0.1.0
+          persist-credentials: false
+          path: tool
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - working-directory: tool
+        run: npm ci --ignore-scripts && npm run build
+      - name: Compare event base and head blobs
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          git -C project show "$BASE:prisma/schema.prisma" > "$RUNNER_TEMP/base.prisma"
+          git -C project show "$HEAD_SHA:prisma/schema.prisma" > "$RUNNER_TEMP/head.prisma"
+          node tool/dist/cli.js --before "$RUNNER_TEMP/base.prisma" --after "$RUNNER_TEMP/head.prisma" >> "$GITHUB_STEP_SUMMARY"
